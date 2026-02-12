@@ -1,0 +1,12 @@
+name = "higheq-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[[d1_databases]]
+binding = "high_eq_db"
+database_name = "high-eq-db"
+database_id = "5f3a0923-26c0-4532-a0ae-c1b029ef47ee"
+
+[vars]
+CORS_ORIGIN = "*"
+ADMIN_JWT_SECRET = "change-this-to-a-secure-random-string"

@@ -1,0 +1,25 @@
+{
+  "name": "higheq-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create high-eq-db",
+    "db:init": "wrangler d1 execute high-eq-db --file=./schema.sql",
+    "db:seed": "wrangler d1 execute high-eq-db --file=./seed.sql",
+    "db:init-local": "wrangler d1 execute high-eq-db --local --file=./schema.sql",
+    "db:seed-local": "wrangler d1 execute high-eq-db --local --file=./seed.sql",
+    "db:init-remote": "wrangler d1 execute high-eq-db --remote --file=./schema.sql",
+    "db:seed-remote": "wrangler d1 execute high-eq-db --remote --file=./seed.sql",
+    "db:test-data": "wrangler d1 execute high-eq-db --remote --file=./test-data.sql",
+    "db:test-data-local": "wrangler d1 execute high-eq-db --local --file=./test-data.sql",
+    "db:setup-remote": "npm run db:init-remote && npm run db:seed-remote && npm run db:test-data",
+    "db:setup-local": "npm run db:init-local && npm run db:seed-local && npm run db:test-data-local"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.99.0"
+  }
+}
